@@ -192,6 +192,8 @@ sbx-vscode
 6. Docker Sandboxes公式の `<sandbox-name>.sbx` targetへ接続できることを確認する。
 7. mount済みworkspaceをVS Code Remote - SSHで開いてlauncherを終了する。共通拡張はVS Code自身が `remote.SSH.defaultExtensions` に従ってinstallする。
 
+SSH接続の準備完了後、launcherはhostのglobal Git設定にある `user.name` と `user.email` をsandbox内のglobal Git設定へ同期します。既存sandboxを再利用する場合も、起動するたびにhost側の現在値で更新されます。host側で値が未設定の場合は、sandbox側の対応する値も削除されます。hostの `.gitconfig` ファイル自体はmountまたはコピーしません。
+
 Docker Sandboxesのdirect mountはhost workspaceをsandbox内でも同じ絶対pathへmountします。Codex agentとVS Codeは、どちらもこのmount先を使用します。`~/workspace` は使用しません。
 
 linked worktreeの判定には `git rev-parse --git-dir --git-common-dir` を使用します。worktree固有のGit directoryと共通Git directoryが異なる場合にだけ、共通 `.git` を追加mountします。commit、index、branchなどのGit管理情報を更新できるよう、この追加mountはread-writeです。元リポジトリの作業ツリー自体はmountしません。通常のGitリポジトリやGit管理外のworkspaceでは追加mountされません。
@@ -303,6 +305,7 @@ Include ~/.ssh/config.d/docker-sandbox-vscode/*.conf
 - v3 workloadのツール、Playwright browser、oh-my-zsh: image layerとしてsandboxへ提供される
 - Codexのチャット履歴とlocal state: Kit管理のpersistent volumeに保存される
 - Kitの静的ファイルと共通設定: sandbox作成時に配置される
+- Gitの `user.name` と `user.email`: launcher起動時にhostのglobal設定からsandboxのglobal設定へ同期される
 - VS Code Serverの実行時state: sandboxが存在する間はstop/startをまたいで残る
 
 認証とsandbox stateを削除するコマンド:

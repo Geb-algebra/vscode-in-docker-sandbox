@@ -212,6 +212,28 @@ if [ "${ssh_ready}" != "1" ]; then
   exit 1
 fi
 
+sync_git_identity() {
+  local key value
+
+  if ! command -v git >/dev/null 2>&1; then
+    return
+  fi
+
+  for key in user.name user.email; do
+    if value="$(git config --global --get "${key}" 2>/dev/null)"; then
+      log "syncing host Git ${key} to ${SSH_HOST}"
+      printf '%s' "${value}" \
+        | ssh -o BatchMode=yes "${SSH_HOST}" \
+            "value=\$(cat); git config --global --replace-all ${key} \"\${value}\""
+    else
+      ssh -o BatchMode=yes "${SSH_HOST}" \
+        "git config --global --unset-all ${key} >/dev/null 2>&1 || true"
+    fi
+  done
+}
+
+sync_git_identity
+
 REMOTE_AUTHORITY="ssh-remote+${SSH_HOST}"
 REMOTE_FOLDER_URI="vscode-remote://${REMOTE_AUTHORITY}${WORKSPACE}"
 
