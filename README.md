@@ -258,6 +258,8 @@ local VS Codeのuser settingsへ次を追加します。
 
 SSH接続後のCodex拡張とRemote VS Codeのterminalで実行するCodex CLIは、どちらもDocker Sandboxesのhost-managed認証を使用します。拡張内で追加のChatGPT loginは行わないでください。
 
+OAuth時はcredential proxy用のcustom provider `sandboxd` を使用するため、`features.standalone_web_search = true` とproviderの `supports_standalone_web_search = true` も設定し、VS Code拡張から検索できるようにします。standalone web searchは開発中の機能です。これらの設定はsandbox作成時に生成されるため、既存sandboxへ反映するには再作成し、VS Code拡張もreloadして新規conversationを開始してください。network allowlistの追加は不要です。
+
 認証に失敗する場合もsandbox内へtokenを保存せず、host側のOAuth設定とsandboxのnetwork policyを確認します。
 
 ```bash
