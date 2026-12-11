@@ -73,7 +73,7 @@ if [ -z "${sbx_client_version}" ]; then
   )"
 fi
 if [ -z "${sbx_client_version}" ]; then
-  echo "Unable to determine the sbx client version. Docker Sandboxes 0.43.0 or later is required." >&2
+  echo "Unable to determine the sbx client version. Docker Sandboxes 0.45.0 or later is required." >&2
   printf 'Output from sbx version:\n%s\n' "${sbx_version_output:-${sbx_version_json}}" >&2
   exit 1
 fi
@@ -81,8 +81,8 @@ fi
 IFS=. read -r sbx_version_major sbx_version_minor _ <<EOF
 ${sbx_client_version}
 EOF
-if [ "${sbx_version_major}" -eq 0 ] && [ "${sbx_version_minor}" -lt 43 ]; then
-  printf 'Docker Sandboxes 0.43.0 or later is required; found %s.\n' "${sbx_client_version}" >&2
+if [ "${sbx_version_major}" -eq 0 ] && [ "${sbx_version_minor}" -lt 45 ]; then
+  printf 'Docker Sandboxes 0.45.0 or later is required; found %s.\n' "${sbx_client_version}" >&2
   exit 1
 fi
 
@@ -207,7 +207,7 @@ for _ in $(seq 1 30); do
 done
 if [ "${ssh_ready}" != "1" ]; then
   log "Docker Sandboxes SSH access did not become ready: ${SSH_HOST}"
-  log "ensure Docker Sandboxes 0.43.0 or later is installed and run:"
+  log "ensure Docker Sandboxes 0.45.0 or later is installed and run:"
   log "  sbx setup ssh"
   exit 1
 fi
